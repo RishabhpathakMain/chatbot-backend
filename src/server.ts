@@ -39,6 +39,11 @@ app.get("/", (req: Request, res: Response) => {
   });
 });
 
+// Health check endpoint
+app.get("/health", (req: Request, res: Response) => {
+  res.status(200).send("OK");
+});
+
 // Error handling middleware
 app.use((err: any, req: Request, res: Response) => {
   console.error("Error:", err);
